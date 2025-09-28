@@ -1,32 +1,366 @@
-# Ignore Python bytecode
+# ===========================================
+# Python
+# ===========================================
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Ignore virtual environment
-venv/
+# C extensions
+*.so
 
-# Ignore database file
-db.sqlite3
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
-# Ignore media uploads
-media/
-profile_photos/
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
 
-# Ignore static files (will be collected via collectstatic)
-staticfiles/
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
 
-# Django and Python logs
-*.log
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
 *.pot
 
-# Environment variables
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+#Pipfile.lock
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
 .env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
 
-# IDE / Editor settings
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ===========================================
+# Django Specific
+# ===========================================
+# Django media files
+media/
+profile_photos/
+recipe_images/
+
+# Django static files (collected via collectstatic)
+staticfiles/
+static/
+
+# Django secret key
+secret_key.txt
+
+# Django logs
+*.log
+
+# Django migrations (uncomment if you want to ignore migrations)
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# ===========================================
+# Database
+# ===========================================
+# SQLite databases
+*.sqlite3
+*.db
+
+# PostgreSQL
+*.dump
+
+# MySQL
+*.sql
+
+# ===========================================
+# IDE / Editor
+# ===========================================
+# VSCode
 .vscode/
-.idea/
+*.code-workspace
 
+# PyCharm
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ===========================================
+# Operating System
+# ===========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ===========================================
+# Cloud / Deployment
+# ===========================================
 # Heroku
 *.pyc
 *.pyo
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# AWS
+.aws/
+
+# Google Cloud
+.gcloud/
+
+# ===========================================
+# Security & Secrets
+# ===========================================
+# Environment variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env.staging
+
+# API keys and secrets
+secrets.json
+config.json
+credentials.json
+
+# SSL certificates
+*.pem
+*.key
+*.crt
+*.csr
+
+# ===========================================
+# Development Tools
+# ===========================================
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Profiling
+*.prof
+
+# Debugging
+*.pdb
+
+# ===========================================
+# Package Managers
+# ===========================================
+# npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Yarn
+.yarn-integrity
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# ===========================================
+# Documentation
+# ===========================================
+# Sphinx
+docs/_build/
+
+# MkDocs
+site/
+
+# ===========================================
+# Temporary Files
+# ===========================================
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+
+# Archive files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ===========================================
+# Project Specific
+# ===========================================
+# Local development database
+db.sqlite3
+
+# Local media files (keep structure but ignore content)
+media/*
+!media/.gitkeep
+
+# Local static files
+static/*
+!static/.gitkeep
+
+# Local logs
+logs/
+*.log
+
+# Local configuration
+local_settings.py
+settings_local.py
+
+# Backup files
+*.bak
+*.backup
