@@ -1,0 +1,32 @@
+# Ignore Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignore virtual environment
+venv/
+
+# Ignore database file
+db.sqlite3
+
+# Ignore media uploads
+media/
+profile_photos/
+
+# Ignore static files (will be collected via collectstatic)
+staticfiles/
+
+# Django and Python logs
+*.log
+*.pot
+
+# Environment variables
+.env
+
+# IDE / Editor settings
+.vscode/
+.idea/
+
+# Heroku
+*.pyc
+*.pyo
