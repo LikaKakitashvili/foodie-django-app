@@ -18,7 +18,9 @@
   <body>
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
       <div class="container-fluid">
-        <a class="navbar-brand" href="{% url 'foodie_app:index' %}">Foodie</a>
+        <a class="navbar-brand fw-bold" href="{% url 'foodie_app:index' %}" style="color: #ff8da1; font-size: 1.5rem;">
+          <i class="fas fa-utensils me-2"></i>Foodie
+        </a>
 
         <button
           class="navbar-toggler"
@@ -38,9 +40,6 @@
             <li class="nav-item">
               <a
                 class="btn btn-outline-success m-2"
-                style="border: 1px solid #198754 !important"
-                onmouseover="this.style.backgroundColor='#198754'; this.style.color='white';"
-                onmouseout="this.style.backgroundColor='transparent'; this.style.color='#198754';"
                 aria-current="page"
                 href="{% url 'foodie_app:add_recipe_no_genre' %}"
                 >Add Recipe</a
@@ -50,9 +49,6 @@
             <li class="nav-item">
               <a
                 class="btn btn-outline-success m-2"
-                style="border: 1px solid #198754 !important"
-                onmouseover="this.style.backgroundColor='#198754'; this.style.color='white';"
-                onmouseout="this.style.backgroundColor='transparent'; this.style.color='#198754';"
                 aria-current="page"
                 href="{% url 'recipes:recipes' %}"
                 >All Recipes</a
@@ -61,9 +57,6 @@
             <li class="nav-item">
               <a
                 class="btn btn-outline-success m-2"
-                style="border: 1px solid #198754 !important"
-                onmouseover="this.style.backgroundColor='#198754'; this.style.color='white';"
-                onmouseout="this.style.backgroundColor='transparent'; this.style.color='#198754';"
                 aria-current="page"
                 href="{% url 'recipes:my_cookbook' %}"
                 >My Cookbook ♡</a
@@ -74,9 +67,6 @@
                 {{search_form.query }}
                 <button
                   class="btn btn-outline-success my-2 my-sm-0 m-1"
-                  style="border: 1px solid #198754 !important"
-                  onmouseover="this.style.backgroundColor='#198754'; this.style.color='white';"
-                  onmouseout="this.style.backgroundColor='transparent'; this.style.color='#198754';"
                   type="submit"
                 >
                   Search
@@ -86,25 +76,34 @@
           </ul>
           <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
             {% if user.is_authenticated %}
-            <li class="nav-item d-flex align-items-center">
-              {% if user.profile.profile_photo %}
-              <img
-                src="{{ user.profile.profile_photo.url }}"
-                alt="Profile"
-                style="
-                  width: 30px;
-                  height: 30px;
-                  border-radius: 50%;
-                  margin-right: 5px;
-                "
-              />
-              {% endif %}
-              <span class="nav-link mb-0"
-                >Hello,
-                <a href="{% url 'accounts:edit_profile' %}"
-                  >{{ user.username }}</a
-                >
-              </span>
+            <li class="nav-item d-flex align-items-center me-3">
+              <div class="d-flex align-items-center">
+                {% if user.profile.profile_photo %}
+                <img
+                  src="{{ user.profile.profile_photo.url }}"
+                  alt="Profile"
+                  class="rounded-circle me-2"
+                  style="width: 35px; height: 35px; object-fit: cover; border: 2px solid #ff8da1;"
+                />
+                {% else %}
+                <div class="rounded-circle me-2 d-flex align-items-center justify-content-center" 
+                     style="width: 35px; height: 35px; background: linear-gradient(135deg, #ff8da1 0%, #ff69b4 100%); color: white; font-weight: bold; font-size: 14px;">
+                  {{ user.username|first|upper }}
+                </div>
+                {% endif %}
+                <div class="d-flex flex-column">
+                  <span class="nav-link mb-0 p-0" style="font-size: 0.9rem; color: #6c757d;">
+                    <i class="fas fa-user-circle me-1" style="color: #ff8da1;"></i>
+                    Welcome back!
+                  </span>
+                  <a href="{% url 'accounts:edit_profile' %}" 
+                     class="nav-link p-0 fw-bold" 
+                     style="color: #ff8da1; text-decoration: none; font-size: 0.95rem; margin-top: -2px;">
+                    {{ user.username }}
+                    <i class="fas fa-edit ms-1" style="font-size: 0.8rem;"></i>
+                  </a>
+                </div>
+              </div>
             </li>
             <li class="nav-item d-flex align-items-center">
               <form
@@ -113,8 +112,8 @@
                 method="post"
               >
                 {% csrf_token %}
-                <button class="btn btn-outline-danger" type="submit">
-                  Logout
+                <button class="btn btn-outline-danger" type="submit" style="border-radius: 20px; padding: 8px 16px; font-weight: 500;">
+                  <i class="fas fa-sign-out-alt me-1"></i>Logout
                 </button>
               </form>
             </li>
@@ -139,5 +138,225 @@
       </div>
       {% block content %} {% endblock content %}
     </main>
+
+    <!-- Footer -->
+    <footer class="bg-light mt-5 py-4" style="border-top: 1px solid #e9ecef;">
+      <div class="container">
+        <div class="row">
+          <!-- Brand Section -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="d-flex align-items-center mb-3">
+              <i class="fas fa-utensils fa-2x me-2" style="color: #ff8da1;"></i>
+              <h5 class="mb-0 fw-bold" style="color: #ff8da1;">Foodie</h5>
+            </div>
+            <p class="text-muted mb-0">
+              Discover, share, and create delicious recipes with our amazing community of food lovers.
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h6 class="fw-bold mb-3" style="color: #ff8da1;">Quick Links</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="{% url 'foodie_app:index' %}" class="text-decoration-none text-muted">
+                  <i class="fas fa-home me-1"></i>Home
+                </a>
+              </li>
+              <li class="mb-2">
+                <a href="{% url 'recipes:recipes' %}" class="text-decoration-none text-muted">
+                  <i class="fas fa-book me-1"></i>All Recipes
+                </a>
+              </li>
+              <li class="mb-2">
+                <a href="{% url 'recipes:my_cookbook' %}" class="text-decoration-none text-muted">
+                  <i class="fas fa-heart me-1"></i>My Cookbook
+                </a>
+              </li>
+              <li class="mb-2">
+                <a href="{% url 'foodie_app:add_category' %}" class="text-decoration-none text-muted">
+                  <i class="fas fa-plus me-1"></i>Add Category
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Account -->
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h6 class="fw-bold mb-3" style="color: #ff8da1;">Account</h6>
+            <ul class="list-unstyled">
+              {% if user.is_authenticated %}
+              <li class="mb-2">
+                <a href="{% url 'accounts:edit_profile' %}" class="text-decoration-none text-muted">
+                  <i class="fas fa-user-edit me-1"></i>Edit Profile
+                </a>
+              </li>
+              <li class="mb-2">
+                <a href="{% url 'accounts:logout' %}" class="text-decoration-none text-muted">
+                  <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </a>
+              </li>
+              {% else %}
+              <li class="mb-2">
+                <a href="{% url 'accounts:login' %}" class="text-decoration-none text-muted">
+                  <i class="fas fa-sign-in-alt me-1"></i>Login
+                </a>
+              </li>
+              <li class="mb-2">
+                <a href="{% url 'accounts:register' %}" class="text-decoration-none text-muted">
+                  <i class="fas fa-user-plus me-1"></i>Register
+                </a>
+              </li>
+              {% endif %}
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="col-lg-4 col-md-12 mb-4">
+            <h6 class="fw-bold mb-3" style="color: #ff8da1;">Get in Touch</h6>
+            <div class="d-flex align-items-center mb-2">
+              <i class="fas fa-envelope me-2" style="color: #ff8da1;"></i>
+              <span class="text-muted">hello@foodie.com</span>
+            </div>
+            <div class="d-flex align-items-center mb-2">
+              <i class="fas fa-phone me-2" style="color: #ff8da1;"></i>
+              <span class="text-muted">+1 (555) 123-4567</span>
+            </div>
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-map-marker-alt me-2 mt-1" style="color: #ff8da1;"></i>
+              <span class="text-muted">123 Food Street<br>Delicious City, DC 12345</span>
+            </div>
+            <div class="alert alert-info border-0 py-2" style="background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);">
+              <small class="mb-0">
+                <i class="fas fa-lightbulb me-1" style="color: #ff8da1;"></i>
+                <strong>Tip:</strong> Share your favorite recipes and help others discover amazing dishes!
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Footer -->
+        <hr class="my-4" style="border-color: #e9ecef;">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0 text-muted">
+              <i class="fas fa-copyright me-1"></i>
+              2024 Foodie. Made with <i class="fas fa-heart text-danger"></i> for food lovers.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <small class="text-muted">
+              <a href="#" class="text-decoration-none text-muted me-3">Privacy Policy</a>
+              <a href="#" class="text-decoration-none text-muted me-3">Terms of Service</a>
+              <a href="#" class="text-decoration-none text-muted">Cookie Policy</a>
+            </small>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <style>
+      /* Ensure navbar buttons stay green and override any conflicting styles */
+      .navbar .btn-outline-success {
+        color: #198754 !important;
+        border-color: #198754 !important;
+        background-color: transparent !important;
+      }
+      
+      .navbar .btn-outline-success:hover,
+      .navbar .btn-outline-success:focus,
+      .navbar .btn-outline-success:active {
+        color: white !important;
+        background-color: #198754 !important;
+        border-color: #198754 !important;
+      }
+      
+      .navbar .btn-outline-success:focus {
+        box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25) !important;
+      }
+      
+      /* User greeting styling */
+      .navbar .nav-link:hover {
+        color: #ff69b4 !important;
+        transform: translateY(-1px);
+        transition: all 0.3s ease;
+      }
+      
+      .navbar .nav-link {
+        transition: all 0.3s ease;
+      }
+      
+      /* Profile avatar hover effect */
+      .navbar img[alt="Profile"] {
+        transition: all 0.3s ease;
+      }
+      
+      .navbar img[alt="Profile"]:hover {
+        transform: scale(1.1);
+        box-shadow: 0 2px 8px rgba(255, 141, 161, 0.3);
+      }
+      
+      /* Avatar initial hover effect */
+      .navbar .rounded-circle:not(img):hover {
+        transform: scale(1.1);
+        box-shadow: 0 2px 8px rgba(255, 141, 161, 0.3);
+        transition: all 0.3s ease;
+      }
+      
+      /* Logout button styling */
+      .navbar .btn-outline-danger {
+        color: #dc3545 !important;
+        border-color: #dc3545 !important;
+        transition: all 0.3s ease;
+        font-weight: 500;
+      }
+      
+      .navbar .btn-outline-danger:hover {
+        background-color: #dc3545 !important;
+        border-color: #dc3545 !important;
+        color: white !important;
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px rgba(220, 53, 69, 0.3);
+      }
+      
+      .navbar .btn-outline-danger:focus {
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+      }
+      
+      /* Navbar brand styling */
+      .navbar-brand {
+        color: #ff8da1 !important;
+        font-weight: bold !important;
+        transition: all 0.3s ease;
+      }
+      
+      .navbar-brand:hover {
+        color: #ff69b4 !important;
+        transform: scale(1.05);
+        text-decoration: none;
+      }
+      
+      .navbar-brand:focus {
+        color: #ff8da1 !important;
+        text-decoration: none;
+      }
+      
+      /* Footer styling */
+      footer {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+      }
+      
+      footer a:hover {
+        color: #ff8da1 !important;
+        transform: translateX(3px);
+        transition: all 0.3s ease;
+      }
+      
+      
+      footer .alert {
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+    </style>
   </body>
 </html>
