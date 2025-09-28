@@ -1,4 +1,17 @@
 {% extends "base.html" %} {% load django_bootstrap5 %} {% block page_header %}
+<div class="messages">
+  {% for message in messages %}
+  <div class="alert alert-warning alert-dismissible fade show" role="alert">
+    {{ message }}
+    <button
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="alert"
+      aria-label="Close"
+    ></button>
+  </div>
+  {% endfor %}
+</div>
 <h3>Recipes under <i>{{ category }}</i></h3>
 {% endblock page_header %} {% block content %}
 <div>
