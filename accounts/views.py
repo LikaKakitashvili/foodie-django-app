@@ -1,25 +1,21 @@
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
-from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
-
-from accounts.forms import UserProfileForm
-from accounts.models import UserProfile   
-
-from django.contrib.auth.forms import UserCreationForm
-from django.shortcuts import render, redirect
 from django.contrib import messages
+
+from accounts.forms import UserProfileForm, UserRegistrationForm
+from accounts.models import UserProfile   
 
 def register(request):
     if request.method == "POST":
-        form = UserCreationForm(request.POST)
+        form = UserRegistrationForm(request.POST)
         if form.is_valid():
             new_user = form.save()
             login(request, new_user)
             messages.success(request, "You registered successfully")
             return redirect("foodie_app:index")
     else:
-        form = UserCreationForm()
+        form = UserRegistrationForm()
 
     return render(request, "registration/register.html", {"form": form})
 

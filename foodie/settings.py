@@ -27,7 +27,8 @@ SECRET_KEY = 'django-insecure--9!_yi*3=s^v)9a7rauv_h@#87o7azkct#w=838cbji9)1=2ee
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    "frozen-woodland-80891-fbb28606235f.herokuapp.com"
+    "frozen-woodland-80891-fbb28606235f.herokuapp.com",
+    "127.0.0.1"
 ]
 
 
