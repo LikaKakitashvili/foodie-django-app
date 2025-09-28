@@ -1,0 +1,50 @@
+{% extends "base.html" %} {% block content %}
+<div>
+  {% for recipe in recipes %}
+  <div class="card mb-3" style="max-width: 540px; border: 1px solid #dee2e6">
+    <div class="row g-0">
+      <div class="col-md-4">
+        <div class="ratio ratio-1x1 h-100">
+          {% if recipe.image %}
+          <img
+            src="{{ recipe.image.url }}"
+            class="rounded shadow"
+            alt="{{ recipe.name }}"
+            style="object-fit: cover"
+          />
+          {% else %}
+          <img
+            src="https://placehold.co/600x1100"
+            class="rounded-start"
+            alt="{{ recipe.name }}"
+            style="object-fit: cover"
+          />
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="card-body">
+          <h5 class="card-title">{{ recipe.name }}</h5>
+          <p class="card-text description-preview">{{ recipe.description }}</p>
+          <a
+            href="{% url 'recipes:recipe_detail' recipe.id %}"
+            class="btn btn-success btn-sm"
+            >View recipe details</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<style>
+  /* Limit description to 6 lines */
+  .description-preview {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
+{% endblock content %}

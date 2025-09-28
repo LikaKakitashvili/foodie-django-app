@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Foodie: Delicious foods and recipes!" />
+    <meta
+      name="keywords"
+      content="food, recipes, cooking, foodie, healthy meals"
+    />
+    <title>Foodie</title>
+    {% load django_bootstrap5 %} {% bootstrap_css %} {% bootstrap_javascript %}
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'foodie_app:index' %}">Foodie</a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a
+                class="btn btn-outline-success m-2"
+                style="border: 1px solid #198754 !important"
+                onmouseover="this.style.backgroundColor='#198754'; this.style.color='white';"
+                onmouseout="this.style.backgroundColor='transparent'; this.style.color='#198754';"
+                aria-current="page"
+                href="{% url 'foodie_app:add_recipe_no_genre' %}"
+                >Add Recipe</a
+              >
+            </li>
+            {% endif %}
+            <li class="nav-item">
+              <a
+                class="btn btn-outline-success m-2"
+                style="border: 1px solid #198754 !important"
+                onmouseover="this.style.backgroundColor='#198754'; this.style.color='white';"
+                onmouseout="this.style.backgroundColor='transparent'; this.style.color='#198754';"
+                aria-current="page"
+                href="{% url 'recipes:recipes' %}"
+                >All Recipes</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="btn btn-outline-success m-2"
+                style="border: 1px solid #198754 !important"
+                onmouseover="this.style.backgroundColor='#198754'; this.style.color='white';"
+                onmouseout="this.style.backgroundColor='transparent'; this.style.color='#198754';"
+                aria-current="page"
+                href="{% url 'recipes:my_cookbook' %}"
+                >My Cookbook ♡</a
+              >
+            </li>
+            <li class="nav-item">
+              <form class="d-flex p-2" action="{% url "recipes:search_results" %}" method="get">
+                {{search_form.query }}
+                <button
+                  class="btn btn-outline-success my-2 my-sm-0 m-1"
+                  style="border: 1px solid #198754 !important"
+                  onmouseover="this.style.backgroundColor='#198754'; this.style.color='white';"
+                  onmouseout="this.style.backgroundColor='transparent'; this.style.color='#198754';"
+                  type="submit"
+                >
+                  Search
+                </button>
+              </form>
+            </li>
+          </ul>
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            {% if user.is_authenticated %}
+            <li class="nav-item d-flex align-items-center">
+              {% if user.profile.profile_photo %}
+              <img
+                src="{{ user.profile.profile_photo.url }}"
+                alt="Profile"
+                style="
+                  width: 30px;
+                  height: 30px;
+                  border-radius: 50%;
+                  margin-right: 5px;
+                "
+              />
+              {% endif %}
+              <span class="nav-link mb-0"
+                >Hello,
+                <a href="{% url 'accounts:edit_profile' %}"
+                  >{{ user.username }}</a
+                >
+              </span>
+            </li>
+            <li class="nav-item d-flex align-items-center">
+              <form
+                class="d-flex"
+                action="{% url 'accounts:logout' %}"
+                method="post"
+              >
+                {% csrf_token %}
+                <button class="btn btn-outline-danger" type="submit">
+                  Logout
+                </button>
+              </form>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'accounts:register' %}"
+                >Register</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="pb-2 mb-2 border-bottom">
+        {% block page_header %} {% endblock page_header %}
+      </div>
+      {% block content %} {% endblock content %}
+    </main>
+  </body>
+</html>
